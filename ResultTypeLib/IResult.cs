@@ -11,6 +11,8 @@ namespace ResultTypeLib
         IResult<T> Match(Action<T> OnSuccess, Action<Exception> OnFailure);
 		bool Succeeded();
 		bool Succeeded(out T Value);
+		bool Failed();
+		bool Failed(out Exception Exception);
 
 
 	}

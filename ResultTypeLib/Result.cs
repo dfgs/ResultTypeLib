@@ -57,6 +57,16 @@
 			return succeded;
 		}
 
+        public bool Failed()
+        {
+            return !succeded;
+        }
+		public bool Failed(out Exception Exception)
+		{
+            Exception = this.ex;
+			return !succeded;
+		}
+
 		public IResult<T> Match(Action<T> OnSuccess, Action<Exception> OnFailure)
         {
             if (succeded) OnSuccess(Value); else OnFailure(ex);
