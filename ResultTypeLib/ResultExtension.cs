@@ -19,6 +19,22 @@ namespace ResultTypeLib
 
             return result!;
         }
+        public static IResult<T> SelectNotNull<T>(this IResult<T?> SourceResult)
+        {
+            IResult<T>? result = null;
+
+            SourceResult.Match(
+                (inVal) =>
+                    { 
+                        if (inVal==null) result= Result.Fail<T>(new Exception("Result value is null"));
+                        else result = Result.Success<T>(inVal);
+                    },
+                (ex) => result = Result.Fail<T>(ex)
+            );
+
+            return result!;
+        }
+
         public static IResult<TOut> Select<TIn, TOut>(this IResult<TIn> SourceResult, Func<TIn, TOut> OnSuccess, Func<Exception, Exception> OnFail)
         {
             IResult<TOut>? result = null;
